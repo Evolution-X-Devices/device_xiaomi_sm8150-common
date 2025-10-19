@@ -57,6 +57,9 @@ TARGET_BOOTLOADER_BOARD_NAME := msmnile
 TARGET_NO_BOOTLOADER := true
 
 # Display
+TARGET_GRALLOC_HANDLE_HAS_RESERVED_SIZE := true
+
+# Display
 ifeq ($(TARGET_HAS_UDFPS),true)
 TARGET_USES_FOD_ZPOS := true
 endif
