@@ -107,6 +107,9 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
     'vendor/lib64/libwvhidl.so': blob_fixup()
         .add_needed('libcrypto_shim.so'),
+    'vendor/lib64/libsdmextension.so': blob_fixup()
+        .add_needed('libdisplayqos_shim.so')
+        .add_needed('libsdm_idle_shim.so'),
 }  # fmt: skip
 
 
