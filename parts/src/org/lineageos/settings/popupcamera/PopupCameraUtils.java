@@ -16,8 +16,11 @@
 
 package org.lineageos.settings.popupcamera;
 
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.UserHandle;
 import android.util.Log;
 
 public class PopupCameraUtils {
@@ -31,12 +34,22 @@ public class PopupCameraUtils {
 
     protected static void startService(Context context) {
         if (DEBUG) Log.d(TAG, "Starting service");
-        context.startService(new Intent(context, PopupCameraService.class));
+        context.startServiceAsUser(new Intent(context, PopupCameraService.class),
+                UserHandle.CURRENT);
+        PackageManager pm = context.getPackageManager();
+        pm.setComponentEnabledSetting(
+                new ComponentName(context, PopupCameraSettingsActivity.class),
+                pm.COMPONENT_ENABLED_STATE_ENABLED, pm.SYNCHRONOUS);
     }
 
     protected static void stopService(Context context) {
         if (DEBUG) Log.d(TAG, "Stopping service");
-        context.stopService(new Intent(context, PopupCameraService.class));
+        context.stopServiceAsUser(new Intent(context, PopupCameraService.class),
+                UserHandle.CURRENT);
+        PackageManager pm = context.getPackageManager();
+        pm.setComponentEnabledSetting(
+                new ComponentName(context, PopupCameraSettingsActivity.class),
+                pm.COMPONENT_ENABLED_STATE_DEFAULT, pm.SYNCHRONOUS);
     }
 
     public static void checkPopupCameraService(Context context) {
