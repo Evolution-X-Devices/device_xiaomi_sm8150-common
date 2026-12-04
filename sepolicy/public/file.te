@@ -1,0 +1,2 @@
+# Popup camera RGB LEDs (XiaomiParts + hal_light)
+type sysfs_leds_rgb, fs_type, sysfs_type;
