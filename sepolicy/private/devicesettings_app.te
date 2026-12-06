@@ -19,6 +19,11 @@ allow devicesettings_app system_app_data_file:{ file lnk_file } create_file_perm
 binder_call(devicesettings_app, gpuservice)
 
 # Allow XiaomiParts to drive the popup camera RGB LEDs
+# /sys/class/leds is labeled sysfs_leds by genfscon, so the path to the
+# relabeled nodes has to be walked through it. coredomain.te only
+# neverallows sysfs_leds:file.
+allow devicesettings_app sysfs_leds:dir search;
+allow devicesettings_app sysfs_leds:lnk_file read;
 allow devicesettings_app sysfs_leds_rgb:dir search;
 allow devicesettings_app sysfs_leds_rgb:file rw_file_perms;
 
