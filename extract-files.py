@@ -96,6 +96,8 @@ blob_fixups: blob_fixups_user_type = {
         .apktool_patch('blob-patches/WfdCommon.patch'),
     'system_ext/lib64/libwfdservice.so': blob_fixup()
         .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
+    'vendor/bin/hw/vendor.qti.media.c2@1.0-service': blob_fixup()
+        .add_needed('libqcodec2_vp8_mpeg2_shim.so'),
     'vendor/etc/media_profiles_V1_0.xml': blob_fixup()
         .regex_replace(CAMERA0_END, CAMERA0_HIGHSPEED_PROFILES + CAMERA0_END)
         .regex_replace('maxHFRMode="120"  />', 'maxHFRMode="240"  />'),
