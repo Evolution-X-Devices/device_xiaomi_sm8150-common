@@ -4,8 +4,11 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+from pathlib import Path
+from runpy import run_path
+
 from extract_utils.fixups_blob import (
-    blob_fixup,
+    blob_fixup as _blob_fixup,
     blob_fixups_user_type,
 )
 from extract_utils.fixups_lib import (
@@ -78,6 +81,16 @@ CAMERA0_HIGHSPEED_PROFILES = '''    <EncoderProfile quality="highspeed1080p" fil
 CAMERA0_END = '    </CamcorderProfiles>\n    <!-- Front Camera -->'
 
 
+# Local extract-utils only handles Git patches in patch_file().
+class blob_fixup(_blob_fixup):
+    def patch_file(self, patches_path: str):
+        if not patches_path.endswith('.py'):
+            return super().patch_file(patches_path)
+
+        patch = Path(__file__).parent / patches_path
+        return self.call(run_path(str(patch))['blob_fixup'], need_tmp_dir=False)
+
+
 blob_fixups: blob_fixups_user_type = {
     'system/framework/WfdCommon.jar': blob_fixup()
         .apktool_patch('blob-patches/WfdCommon.patch'),
@@ -98,6 +111,8 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'writepid.*', 'task_profiles ProcessCapacityHigh HighPerformance'),
     'vendor/etc/seccomp_policy/atfwd@2.0.policy': blob_fixup()
         .add_line_if_missing('gettid: 1'),
+    ('vendor/lib/libllvm-qcom.so', 'vendor/lib64/libllvm-qcom.so'): blob_fixup()
+        .patch_file('blob-patches/libllvm-qcom.py'),
     'vendor/etc/wfdconfig.xml': blob_fixup()
         .regex_replace('<AudioStreamInSuspend>0</AudioStreamInSuspend>', '<AudioStreamInSuspend>1</AudioStreamInSuspend>')
         .regex_replace('<HID>0</HID>', '<HID>1</HID>'),
