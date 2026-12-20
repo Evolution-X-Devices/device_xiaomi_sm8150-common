@@ -77,14 +77,19 @@ echo 1612800 > /sys/devices/system/cpu/cpufreq/policy7/schedutil/hispeed_freq
 echo 1 > /sys/devices/system/cpu/cpufreq/policy7/schedutil/pl
 
 # configure input boost settings
-echo "0:1324800" > /sys/module/cpu_boost/parameters/input_boost_freq
-echo 120 > /sys/module/cpu_boost/parameters/input_boost_ms
-echo "0:1785600 1:0 2:0 3:0 4:2419200 5:0 6:0 7:2956800" > /sys/module/cpu_boost/parameters/powerkey_input_boost_freq
-echo 400 > /sys/module/cpu_boost/parameters/powerkey_input_boost_ms
+echo "0:1324800" > /sys/devices/system/cpu/cpu_boost/input_boost_freq
+echo 120 > /sys/devices/system/cpu/cpu_boost/input_boost_ms
 
 # Disable wsf, because we are using efk.
 # wsf Range : 1..1000 So set to bare minimum value 1.
 echo 1 > /proc/sys/vm/watermark_scale_factor
+
+# Disable the feature of watermark boost for 8G and below device
+MemTotalStr=`cat /proc/meminfo | grep MemTotal`
+MemTotal=${MemTotalStr:16:8}
+if [ $MemTotal -le 8388608 ]; then
+    echo 0 > /proc/sys/vm/watermark_boost_factor
+fi
 
 # Enable oom_reaper
 if [ -f /sys/module/lowmemorykiller/parameters/oom_reaper ]; then
