@@ -216,6 +216,7 @@ on charger
     write /sys/class/leds/green/max_brightness 32
     write /sys/class/leds/blue/max_brightness 32
     write /sys/class/leds/white/max_brightness 40
+    write /sys/class/backlight/panel0-backlight/brightness 1024
 
 service vendor.thermal-engine /vendor/bin/thermal-engine
    class main
