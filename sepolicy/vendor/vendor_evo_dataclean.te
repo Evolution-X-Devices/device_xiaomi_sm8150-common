@@ -1,0 +1,27 @@
+type vendor_evo_dataclean, domain;
+type vendor_evo_dataclean_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_evo_dataclean)
+
+allow vendor_evo_dataclean vendor_shell_exec:file rx_file_perms;
+allow vendor_evo_dataclean vendor_toolbox_exec:file rx_file_perms;
+
+allow vendor_evo_dataclean system_data_root_file:dir search;
+allow vendor_evo_dataclean vendor_data_file:dir search;
+
+allow vendor_evo_dataclean vendor_evo_dataclean_file:dir rw_dir_perms;
+allow vendor_evo_dataclean vendor_evo_dataclean_file:file create_file_perms;
+
+allow vendor_evo_dataclean {
+    vendor_nfc_vendor_data_file
+    vendor_wifi_vendor_data_file
+    vendor_wifi_vendor_log_data_file
+    vendor_wifi_vendor_wpa_socket
+}:dir rw_dir_perms;
+
+allow vendor_evo_dataclean {
+    vendor_nfc_vendor_data_file
+    vendor_wifi_vendor_data_file
+    vendor_wifi_vendor_log_data_file
+    vendor_wifi_vendor_wpa_socket
+}:{ file lnk_file sock_file } { getattr unlink };

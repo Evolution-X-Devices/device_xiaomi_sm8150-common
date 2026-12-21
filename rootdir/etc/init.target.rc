@@ -108,6 +108,10 @@ on post-fs-data
     mkdir /data/vendor/thermal 0771 root system
     mkdir /data/vendor/thermal/config 0771 root system
 
+    # Clear HAL state left behind by the 4.14 kernel builds
+    mkdir /data/vendor/evo_dataclean 0700 root root
+    exec u:r:vendor_evo_dataclean:s0 root nfc wifi -- /vendor/bin/init.evo.dataclean.sh
+
     chown system system /dev/tfa_reg
     chown system system /dev/tfa_rw
     chown system system /dev/tfa_rpc

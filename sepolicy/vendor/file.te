@@ -31,3 +31,6 @@ type sysfs_doze, sysfs_type, fs_type;
 
 # Torch
 type sysfs_torch, fs_type, sysfs_type;
+
+# Data cleanup
+type vendor_evo_dataclean_file, file_type, data_file_type;

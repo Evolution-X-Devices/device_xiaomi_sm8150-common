@@ -366,6 +366,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android_auto_audio.sh \
     init.class_main.sh \
+    init.evo.dataclean.sh \
     init.mi.btmac.sh \
     init.qcom.class_core.sh \
     init.qcom.early_boot.sh \

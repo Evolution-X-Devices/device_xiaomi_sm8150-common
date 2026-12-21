@@ -7,6 +7,10 @@
 # AVB
 /avb(/.*)?                                                                                          u:object_r:avb_file:s0
 
+# Data cleanup
+/vendor/bin/init\.evo\.dataclean\.sh                                                                u:object_r:vendor_evo_dataclean_exec:s0
+/data/vendor/evo_dataclean(/.*)?                                                                    u:object_r:vendor_evo_dataclean_file:s0
+
 # Bluetooth
 /vendor/bin/init\.mi\.btmac\.sh                                                                     u:object_r:vendor_qti_init_shell_exec:s0
 

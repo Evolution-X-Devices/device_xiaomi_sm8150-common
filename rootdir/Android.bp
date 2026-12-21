@@ -17,6 +17,12 @@ sh_binary {
 }
 
 sh_binary {
+    name: "init.evo.dataclean.sh",
+    src: "bin/init.evo.dataclean.sh",
+    vendor: true,
+}
+
+sh_binary {
     name: "init.mi.btmac.sh",
     src: "bin/init.mi.btmac.sh",
     vendor: true,
