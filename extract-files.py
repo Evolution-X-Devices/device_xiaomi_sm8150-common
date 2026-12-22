@@ -113,8 +113,6 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'writepid.*', 'task_profiles ProcessCapacityHigh HighPerformance'),
     'vendor/etc/seccomp_policy/atfwd@2.0.policy': blob_fixup()
         .add_line_if_missing('gettid: 1'),
-    ('vendor/lib/libllvm-qcom.so', 'vendor/lib64/libllvm-qcom.so'): blob_fixup()
-        .patch_file('blob-patches/libllvm-qcom.py'),
     'vendor/lib/libqcodec2_utils.so': blob_fixup()
         .patch_file('blob-patches/libqcodec2_utils.py'),
     'vendor/etc/wfdconfig.xml': blob_fixup()
