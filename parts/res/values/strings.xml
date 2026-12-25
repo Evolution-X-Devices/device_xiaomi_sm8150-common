@@ -29,14 +29,40 @@
     <!-- DC dimming tile -->
     <string name="dc_dimming_tile_title">DC dimming</string>
 
-    <!-- Bypass charging -->
-    <string name="bypass_charging_title">Bypass charging</string>
-    <string name="bypass_charging_summary">Power the phone from the charger without charging the battery</string>
-    <string name="bypass_charging_info">Useful while gaming on the charger: the battery stays cooler and isn\'t worn by charging under load. The battery still takes over instantly when the charger is unplugged, and it can still supplement the charger if the load is higher than the charger supplies. Turn this off to charge the battery again.</string>
-    <string name="bypass_charging_tile_on">Battery not charging</string>
-    <string name="bypass_charging_tile_off">Off</string>
-    <string name="bypass_charging_tile_blocked">Charging control is on</string>
-    <string name="bypass_charging_blocked">Unavailable while Charging control (Settings > Battery) is on, which manages the same charging switch</string>
+    <!-- Charging -->
+    <string name="charging_title">Charging</string>
+    <string name="charging_summary">Bypass charging, limit and battery details</string>
+    <string name="charging_unsupported">Not supported on this device</string>
+    <string name="charging_bypass_title">Bypass charging</string>
+    <string name="charging_bypass_now_title">Bypass now</string>
+    <string name="charging_bypass_now_summary">Keep the battery at its current level and power the phone from the charger, until it\'s unplugged</string>
+    <string name="charging_bypass_holding">Holding at %1$d%%</string>
+    <string name="charging_bypass_waiting">Waiting for a charger</string>
+    <string name="charging_bypass_games_title">Bypass in games</string>
+    <string name="charging_bypass_games_summary">Turn on when a GameSpace game starts, and off when it ends</string>
+    <string name="charging_limit_category">Protection</string>
+    <string name="charging_limit_title">Charging limit</string>
+    <string name="charging_limit_summary">Stop charging at the limit. Same setting as Limit charging in Charging control.</string>
+    <string name="charging_limit_level_title">Limit</string>
+    <string name="charging_limit_value">Stops at %1$d%%</string>
+    <string name="charging_heat_title">Pause when hot</string>
+    <string name="charging_heat_summary">Stop charging when the battery reaches 43°C, and continue below 40°C</string>
+    <string name="charging_battery_category">Battery now</string>
+    <string name="charging_status_title">Status</string>
+    <string name="charging_status_unplugged">On battery</string>
+    <string name="charging_status_bypass">Bypassing</string>
+    <string name="charging_status_full">Full</string>
+    <string name="charging_status_charging">Charging</string>
+    <string name="charging_status_paused">Not charging</string>
+    <string name="charging_power_title">Battery power</string>
+    <string name="charging_power_value">%1$.1f W</string>
+    <string name="charging_current_title">Current</string>
+    <string name="charging_current_value">%1$.2f A</string>
+    <string name="charging_voltage_title">Voltage</string>
+    <string name="charging_voltage_value">%1$.2f V</string>
+    <string name="charging_temperature_title">Temperature</string>
+    <string name="charging_temperature_value">%1$.1f°C</string>
+    <string name="charging_footer" formatted="false">The battery stays cooler and wears less when it isn\'t charging. It still takes over when the charger is unplugged, and helps out if the phone needs more power than the charger supplies. Below 20%, it always charges to 20% first.</string>
 
     <!-- Tiles -->
     <string name="tile_add">Add tile</string>

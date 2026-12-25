@@ -9,7 +9,9 @@ import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
 
 import org.lineageos.settings.R;
+import org.lineageos.settings.charge.ChargingUtils;
 
+/** Bypass charging, until the charger is unplugged. */
 public class BypassChargingTileService extends TileService {
 
     @Override
@@ -21,11 +23,8 @@ public class BypassChargingTileService extends TileService {
     @Override
     public void onClick() {
         super.onClick();
-        if (BypassChargingUtils.isChargingControlEnabled(this)) {
-            updateTile();
-            return;
-        }
-        BypassChargingUtils.setEnabled(this, !BypassChargingUtils.isEnabled(this));
+        ChargingUtils.INSTANCE.setBypassEnabled(this,
+                !ChargingUtils.INSTANCE.isBypassEnabled(this));
         updateTile();
     }
 
@@ -34,14 +33,15 @@ public class BypassChargingTileService extends TileService {
         if (tile == null) {
             return;
         }
-        if (BypassChargingUtils.isChargingControlEnabled(this)) {
+        if (!ChargingUtils.INSTANCE.isBypassSupported(this)) {
             tile.setState(Tile.STATE_UNAVAILABLE);
-            tile.setSubtitle(getString(R.string.bypass_charging_tile_blocked));
+            tile.setSubtitle(getString(R.string.charging_unsupported));
+        } else if (ChargingUtils.INSTANCE.isBypassEnabled(this)) {
+            tile.setState(Tile.STATE_ACTIVE);
+            tile.setSubtitle(ChargingUtils.INSTANCE.getBypassStatus(this));
         } else {
-            boolean enabled = BypassChargingUtils.isEnabled(this);
-            tile.setState(enabled ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
-            tile.setSubtitle(getString(enabled
-                    ? R.string.bypass_charging_tile_on : R.string.bypass_charging_tile_off));
+            tile.setState(Tile.STATE_INACTIVE);
+            tile.setSubtitle(getString(R.string.tile_off));
         }
         tile.updateTile();
     }

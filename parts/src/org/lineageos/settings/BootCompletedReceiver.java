@@ -28,7 +28,7 @@ import android.util.Log;
 import androidx.preference.PreferenceManager;
 
 import org.lineageos.settings.auxcamera.AuxCameraUtils;
-import org.lineageos.settings.bypass.BypassChargingUtils;
+import org.lineageos.settings.charge.ChargingUtils;
 import org.lineageos.settings.haptic.HapticUtils;
 import org.lineageos.settings.popupcamera.PopupCameraUtils;
 import org.lineageos.settings.thermal.ThermalUtils;
@@ -53,7 +53,7 @@ public class BootCompletedReceiver extends BroadcastReceiver {
 
         HapticUtils.restoreLevel(context);
         PopupCameraUtils.checkPopupCameraService(context);
-        BypassChargingUtils.restore(context);
+        ChargingUtils.INSTANCE.migrate(context);
         AuxCameraUtils.INSTANCE.restore(context);
         ThermalUtils.getInstance(context).startService();
 

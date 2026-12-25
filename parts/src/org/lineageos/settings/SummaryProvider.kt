@@ -11,7 +11,7 @@ import android.database.Cursor
 import android.net.Uri
 import android.os.Bundle
 import org.lineageos.settings.auxcamera.AuxCameraUtils
-import org.lineageos.settings.bypass.BypassChargingUtils
+import org.lineageos.settings.charge.ChargingUtils
 import org.lineageos.settings.haptic.HapticUtils
 import org.lineageos.settings.saturation.SaturationUtils
 import org.lineageos.settings.thermal.ThermalUtils
@@ -33,14 +33,7 @@ class SummaryProvider : ContentProvider() {
             } else {
                 context.getString(R.string.haptic_level_summary_incompatible)
             }
-            METHOD_BYPASS_CHARGING -> context.getString(
-                when {
-                    BypassChargingUtils.isChargingControlEnabled(context) ->
-                        R.string.bypass_charging_tile_blocked
-                    BypassChargingUtils.isEnabled(context) -> R.string.bypass_charging_tile_on
-                    else -> R.string.bypass_charging_tile_off
-                }
-            )
+            METHOD_CHARGING -> ChargingUtils.getSummary(context)
             METHOD_THERMAL -> context.getString(
                 if (ThermalUtils.getInstance(context).enabled) R.string.tile_on else R.string.tile_off
             )
@@ -71,7 +64,7 @@ class SummaryProvider : ContentProvider() {
     companion object {
         private const val KEY_SUMMARY = "com.android.settings.summary"
         private const val METHOD_HAPTIC = "hapticSummary"
-        private const val METHOD_BYPASS_CHARGING = "bypassChargingSummary"
+        private const val METHOD_CHARGING = "chargingSummary"
         private const val METHOD_THERMAL = "thermalSummary"
         private const val METHOD_AUX_CAMERA = "auxCameraSummary"
         private const val METHOD_SATURATION = "saturationSummary"

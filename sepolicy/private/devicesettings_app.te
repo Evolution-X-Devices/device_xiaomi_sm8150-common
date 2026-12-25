@@ -55,3 +55,6 @@ allow devicesettings_app {
   activity_task_service
   thermal_service
 }:service_manager find;
+
+# Allow XiaomiParts to control charging
+allow devicesettings_app lineage_health_interface_service:service_manager find;
