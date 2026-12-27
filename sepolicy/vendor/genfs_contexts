@@ -71,15 +71,15 @@ genfscon sysfs /devices/platform/goodix_ts.0/double_tap_pressed                 
 genfscon sysfs /devices/platform/goodix_ts.0/double_tap_enabled                                     u:object_r:vendor_sysfs_sensors:s0
 
 # Torch
-genfscon sysfs /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-05/c440000.qcom,spmi:qcom,pm8150l@5:qcom,leds@d300/leds/flashlight/brightness          u:object_r:sysfs_leds:s0
-genfscon sysfs /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-05/c440000.qcom,spmi:qcom,pm8150l@5:qcom,leds@d300/leds/led:torch_0/brightness         u:object_r:sysfs_torch:s0
-genfscon sysfs /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-05/c440000.qcom,spmi:qcom,pm8150l@5:qcom,leds@d300/leds/led:torch_0/max_brightness     u:object_r:sysfs_torch:s0
-genfscon sysfs /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-05/c440000.qcom,spmi:qcom,pm8150l@5:qcom,leds@d300/leds/led:torch_1/brightness         u:object_r:sysfs_torch:s0
-genfscon sysfs /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-05/c440000.qcom,spmi:qcom,pm8150l@5:qcom,leds@d300/leds/led:torch_1/max_brightness     u:object_r:sysfs_torch:s0
-genfscon sysfs /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-05/c440000.qcom,spmi:qcom,pm8150l@5:qcom,leds@d300/leds/led:switch_0/brightness        u:object_r:sysfs_torch:s0
-genfscon sysfs /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-05/c440000.qcom,spmi:qcom,pm8150l@5:qcom,leds@d300/leds/led:switch_1/brightness        u:object_r:sysfs_leds:s0
-genfscon sysfs /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-05/c440000.qcom,spmi:qcom,pm8150l@5:qcom,leds@d300/leds/led:switch_2/brightness        u:object_r:sysfs_leds:s0
-genfscon sysfs /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-05/c440000.qcom,spmi:qcom,pm8150l@5:qcom,leds@d300/leds/led:switch_3/brightness        u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/platform/soc/c440000.spmi/spmi-0/0-05/c440000.spmi:pmic@5:led-controller@d300/leds/flashlight/brightness          u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/platform/soc/c440000.spmi/spmi-0/0-05/c440000.spmi:pmic@5:led-controller@d300/leds/led:torch_0/brightness         u:object_r:sysfs_torch:s0
+genfscon sysfs /devices/platform/soc/c440000.spmi/spmi-0/0-05/c440000.spmi:pmic@5:led-controller@d300/leds/led:torch_0/max_brightness     u:object_r:sysfs_torch:s0
+genfscon sysfs /devices/platform/soc/c440000.spmi/spmi-0/0-05/c440000.spmi:pmic@5:led-controller@d300/leds/led:torch_1/brightness         u:object_r:sysfs_torch:s0
+genfscon sysfs /devices/platform/soc/c440000.spmi/spmi-0/0-05/c440000.spmi:pmic@5:led-controller@d300/leds/led:torch_1/max_brightness     u:object_r:sysfs_torch:s0
+genfscon sysfs /devices/platform/soc/c440000.spmi/spmi-0/0-05/c440000.spmi:pmic@5:led-controller@d300/leds/led:switch_0/brightness        u:object_r:sysfs_torch:s0
+genfscon sysfs /devices/platform/soc/c440000.spmi/spmi-0/0-05/c440000.spmi:pmic@5:led-controller@d300/leds/led:switch_1/brightness        u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/platform/soc/c440000.spmi/spmi-0/0-05/c440000.spmi:pmic@5:led-controller@d300/leds/led:switch_2/brightness        u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/platform/soc/c440000.spmi/spmi-0/0-05/c440000.spmi:pmic@5:led-controller@d300/leds/led:switch_3/brightness        u:object_r:sysfs_leds:s0
 
 # Touchpanel
 genfscon sysfs /touchpanel                                                                          u:object_r:sysfs_touchpanel:s0
@@ -176,3 +176,26 @@ genfscon sysfs /devices/platform/soc/soc:maxim_ds28e16_slave/power_supply/batt_v
 genfscon sysfs /devices/platform/soc/soc:oem_rf_cable/wakeup                                                                                       u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,ipa_uc/wakeup                                                                                        u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/vendor/vendor:extcon_usb1/wakeup                                                                                  u:object_r:sysfs_wakeup:s0
+
+# Nodes the 7.3 kernel moved
+genfscon sysfs /devices/platform/soc/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:rtc@6000/rtc                      u:object_r:sysfs_rtc:s0
+genfscon sysfs /devices/platform/soc/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:qcom,pm8150b-charger/power_supply/battery u:object_r:vendor_sysfs_battery_supply:s0
+genfscon sysfs /devices/platform/soc/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:qcom,pm8150b-charger/power_supply/usb u:object_r:vendor_sysfs_usb_supply:s0
+genfscon sysfs /devices/platform/soc/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:typec@1500/typec                  u:object_r:sysfs_typec:s0
+genfscon sysfs /devices/platform/soc/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:typec@1500/power_supply           u:object_r:vendor_sysfs_usb_supply:s0
+genfscon sysfs /devices/platform/soc/c440000.spmi/spmi-0/0-05/c440000.spmi:pmic@5:pwm/leds                          u:object_r:sysfs_leds_rgb:s0
+genfscon sysfs /devices/platform/soc/ae00000.display-subsystem/ae94000.dsi/ae94000.dsi.0/backlight                  u:object_r:vendor_sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc/ae00000.display-subsystem/ae01000.display-controller/drm                       u:object_r:vendor_sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc/2c00000.gpu/devfreq                                                            u:object_r:vendor_sysfs_kgsl:s0
+genfscon sysfs /devices/platform/soc/2c00000.gpu/kgsl/kgsl-3d0                                                      u:object_r:vendor_sysfs_kgsl:s0
+genfscon sysfs /devices/platform/soc/2c00000.gpu/kgsl/kgsl-3d0/gpu_model                                            u:object_r:vendor_sysfs_kgsl_gpu_model:s0
+genfscon sysfs /devices/platform/soc/2c00000.gpu/kgsl/kgsl-3d0/gpuclk                                               u:object_r:vendor_sysfs_kgsl_gpuclk:s0
+genfscon sysfs /devices/platform/soc/2c00000.gpu/kgsl/kgsl-3d0/max_gpuclk                                           u:object_r:vendor_sysfs_kgsl_max_gpuclk:s0
+genfscon sysfs /devices/platform/soc/2c00000.gpu/kgsl/kgsl-3d0/perfcounter                                          u:object_r:vendor_sysfs_kgsl_shell:s0
+
+genfscon sysfs /devices/platform/soc/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:rtc@6000/wakeup                   u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:rtc@6000/rtc/rtc0/wakeup          u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:qcom,pm8150b-charger/wakeup       u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:qcom,pm8150b-charger/power_supply/battery/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:qcom,pm8150b-charger/power_supply/usb/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:typec@1500/wakeup                 u:object_r:sysfs_wakeup:s0
