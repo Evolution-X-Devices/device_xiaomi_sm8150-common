@@ -415,6 +415,10 @@ ifneq ($(TARGET_IS_TABLET),true)
 $(call inherit-product, vendor/qcom/opensource/vibrator/vibrator-vendor-product.mk)
 endif
 
+# Wi-Fi Display
+PRODUCT_PACKAGES += \
+    libwfd_transaction_shim
+
 # Wi-Fi
 PRODUCT_PACKAGES += \
     android.hardware.wifi-service \
